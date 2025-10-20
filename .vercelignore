@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.local
+test
+*.md
+.git
+.gitignore
+docker-compose.yml
+setup.ps1
+uploads/
+dist/
+

@@ -1,0 +1,7 @@
+# Ignorer toutes les images uploadées
+*
+# Mais garder ce fichier et les dossiers
+!.gitignore
+!products/
+!products/.gitkeep
+

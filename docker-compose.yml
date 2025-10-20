@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: diodio_postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: diodio_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - diodio_network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: diodio_pgadmin
+    restart: unless-stopped
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@diodio.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      - postgres
+    networks:
+      - diodio_network
+
+volumes:
+  postgres_data:
+
+networks:
+  diodio_network:
+    driver: bridge
+
